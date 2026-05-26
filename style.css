@@ -1,0 +1,430 @@
+/* ========================= */
+/*         style.css         */
+/* ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    font-family:'Poppins', sans-serif;
+
+    background:#eef2ff;
+
+    color:#1e293b;
+
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 40px;
+
+    background:#111827;
+
+    color:white;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+}
+
+.navbar ul{
+
+    display:flex;
+
+    gap:25px;
+
+    list-style:none;
+
+}
+
+.navbar a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    background:#1e293b;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+.hero-content{
+
+    width:100%;
+    max-width:800px;
+
+}
+
+.hero-img{
+
+    width:100%;
+
+    height:450px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    margin-bottom:30px;
+
+}
+
+.hero-content h1{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.hero-content p{
+
+    font-size:20px;
+
+    margin-bottom:25px;
+
+}
+
+/* BOTONES */
+
+button{
+
+    padding:14px 25px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#7c3aed,#2563eb);
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+/* CONTENEDOR */
+
+.contenedor-principal{
+
+    display:flex;
+
+    gap:25px;
+
+    padding:40px;
+
+    flex-wrap:wrap;
+
+}
+
+.formulario-card,
+.reservas-card{
+
+    flex:1;
+
+    min-width:320px;
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+}
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+input,
+select{
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:1px solid #dbeafe;
+
+}
+
+/* RESERVAS */
+
+.reserva-item{
+
+    background:#f8fafc;
+
+    border-left:6px solid #7c3aed;
+
+    padding:15px;
+
+    margin-top:15px;
+
+    border-radius:12px;
+
+}
+
+/* ESTADISTICAS */
+
+.estadisticas{
+
+    padding:40px;
+
+}
+
+.estadisticas h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.estadisticas-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.estadistica-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+/* PROMOS */
+
+.promociones{
+
+    padding:40px;
+
+    background:#dbeafe;
+
+}
+
+.promociones h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.promo-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+}
+
+.promo-card{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+}
+
+/* TORNEOS */
+
+.torneos{
+
+    padding:40px;
+
+}
+
+.torneos h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.torneos-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+
+    gap:25px;
+
+}
+
+.torneo-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+}
+
+.torneo-card ul{
+
+    margin-top:20px;
+
+    padding-left:20px;
+
+}
+
+.torneo-card li{
+
+    margin-bottom:10px;
+
+    line-height:1.6;
+
+}
+
+/* CANCHAS */
+
+.canchas{
+
+    padding:40px;
+
+}
+
+.canchas h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.grid-canchas{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+}
+
+.cancha-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.cancha-card img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+}
+
+.cancha-card h3{
+
+    padding:18px;
+
+}
+
+.cancha-card p{
+
+    padding:0 18px 15px;
+
+}
+
+.cancha-card a{
+
+    display:inline-block;
+
+    margin:15px 18px 20px;
+
+    text-decoration:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+}
+
+/* FOOTER */
+
+footer{
+
+    background:#111827;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+}

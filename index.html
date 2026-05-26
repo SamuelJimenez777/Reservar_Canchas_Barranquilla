@@ -1,0 +1,499 @@
+<!-- ========================= -->
+<!--        index.html         -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reserva de Canchas</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- EMAILJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h2>⚽ Canchas BAQ</h2>
+
+        <ul>
+
+            <li><a href="#reservas">Reservas</a></li>
+
+            <li><a href="#estadisticas">Estadísticas</a></li>
+
+            <li><a href="#promociones">Promociones</a></li>
+
+            <li><a href="#torneos">Torneos</a></li>
+
+            <li><a href="#canchas">Canchas</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <img
+                src="imagenes/cancha_favorita.jpg"
+                alt="Cancha favorita"
+                class="hero-img"
+            >
+
+            <h1>Reserva tus canchas favoritas ⚽</h1>
+
+            <p>
+
+                Gestiona reservas, promociones y torneos
+                de forma rápida y sencilla.
+
+            </p>
+
+            <a href="#reservas">
+
+                <button>
+
+                    Reservar Ahora
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- RESERVAS -->
+
+    <section id="reservas" class="contenedor-principal">
+
+        <!-- FORMULARIO -->
+
+        <section class="formulario-card">
+
+            <h2>📋 Realizar Reserva</h2>
+
+            <form id="formReserva">
+
+                <label>Nombre del Cliente</label>
+
+                <input type="text" id="nombre" required>
+
+                <label>Correo Electrónico</label>
+
+                <input type="email" id="correo" required>
+
+                <label>Seleccionar Cancha</label>
+
+                <select id="cancha">
+
+                    <option value="Tivoli">Tivoli</option>
+
+                    <option value="La 27">La 27</option>
+
+                    <option value="La 8 FC">La 8 FC</option>
+
+                    <option value="La Brasileirao">La Brasileirao</option>
+
+                    <option value="Complejo Pibe Valderrama">
+                        Complejo Pibe Valderrama
+                    </option>
+
+                </select>
+
+                <label>Fecha</label>
+
+                <input type="date" id="fecha" required>
+
+                <label>Horario</label>
+
+                <select id="hora">
+
+                    <option value="8 AM - 60000">
+                        8 AM - $60.000
+                    </option>
+
+                    <option value="10 AM - 70000">
+                        10 AM - $70.000
+                    </option>
+
+                    <option value="2 PM - 80000">
+                        2 PM - $80.000
+                    </option>
+
+                    <option value="6 PM - 120000">
+                        6 PM - $120.000
+                    </option>
+
+                    <option value="8 PM - 150000">
+                        8 PM - $150.000
+                    </option>
+
+                </select>
+
+                <button type="submit">
+
+                    Reservar Cancha
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- RESERVAS -->
+
+        <section class="reservas-card">
+
+            <h2>📌 Reservas Realizadas</h2>
+
+            <div id="listaReservas"></div>
+
+        </section>
+
+    </section>
+
+    <!-- ESTADISTICAS -->
+
+    <section id="estadisticas" class="estadisticas">
+
+        <h2>📊 Estadísticas</h2>
+
+        <div class="estadisticas-grid">
+
+            <div class="estadistica-card">
+
+                <h3>🔥 Hora Más Solicitada</h3>
+
+                <p id="horaMasSolicitada">
+                    Sin reservas
+                </p>
+
+            </div>
+
+            <div class="estadistica-card">
+
+                <h3>❄️ Hora Menos Solicitada</h3>
+
+                <p id="horaMenosSolicitada">
+                    Sin reservas
+                </p>
+
+            </div>
+
+            <div class="estadistica-card">
+
+                <h3>⚽ Cancha Más Reservada</h3>
+
+                <p id="canchaMasReservada">
+                    Sin reservas
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROMOCIONES -->
+
+    <section id="promociones" class="promociones">
+
+        <h2>🎁 Promociones Vigentes</h2>
+
+        <div class="promo-grid">
+
+            <div class="promo-card">
+
+                <h3>2x1 Martes</h3>
+
+                <p>
+
+                    Reserva una hora y recibe otra gratis.
+
+                </p>
+
+            </div>
+
+            <div class="promo-card">
+
+                <h3>15% OFF Estudiantes</h3>
+
+                <p>
+
+                    Presentando carnet estudiantil.
+
+                </p>
+
+            </div>
+
+            <div class="promo-card">
+
+                <h3>Torneo Weekend</h3>
+
+                <p>
+
+                    Inscripción gratuita por tiempo limitado.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TORNEOS -->
+
+    <section id="torneos" class="torneos">
+
+        <h2>🏆 Torneos Internos</h2>
+
+        <div class="torneos-grid">
+
+            <div class="torneo-card">
+
+                <h3>👦 Torneos Infantiles</h3>
+
+                <ul>
+
+                    <li>Edad: de 6 a 12 años.</li>
+
+                    <li>Documento de identidad o registro civil.</li>
+
+                    <li>Uniforme completo y canilleras obligatorias.</li>
+
+                    <li>Acudiente o entrenador responsable.</li>
+
+                    <li>Puntualidad obligatoria.</li>
+
+                    <li>Respeto hacia árbitros y rivales.</li>
+
+                    <li>No lenguaje ofensivo.</li>
+
+                    <li>Hidratación antes y después del partido.</li>
+
+                    <li>Máximo de jugadores según reglamento.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="torneo-card">
+
+                <h3>🧑 Torneos Juveniles</h3>
+
+                <ul>
+
+                    <li>Edad: de 13 a 17 años.</li>
+
+                    <li>Documento de identidad vigente.</li>
+
+                    <li>Inscripción previa del equipo.</li>
+
+                    <li>Uniforme numerado obligatorio.</li>
+
+                    <li>Puntualidad a partidos y reuniones.</li>
+
+                    <li>Juego limpio y respeto arbitral.</li>
+
+                    <li>Aceptar reglamento del torneo.</li>
+
+                    <li>Prohibido alcohol y conductas indebidas.</li>
+
+                    <li>Autorización de acudiente obligatoria.</li>
+
+                </ul>
+
+            </div>
+
+            <div class="torneo-card">
+
+                <h3>👨 Torneos Adultos</h3>
+
+                <ul>
+
+                    <li>Ser mayor de 18 años.</li>
+
+                    <li>Documento de identidad obligatorio.</li>
+
+                    <li>Pago completo de inscripción.</li>
+
+                    <li>Uniforme numerado obligatorio.</li>
+
+                    <li>Cada equipo debe tener capitán.</li>
+
+                    <li>Cumplir horarios establecidos.</li>
+
+                    <li>Respeto a árbitros y reglamento.</li>
+
+                    <li>Conductas violentas serán sancionadas.</li>
+
+                    <li>Buen comportamiento dentro y fuera.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CANCHAS -->
+
+    <section id="canchas" class="canchas">
+
+        <h2>📍 Canchas Disponibles</h2>
+
+        <div class="grid-canchas">
+
+            <div class="cancha-card">
+
+                <img src="imagenes/cancha1.jpg">
+
+                <h3>Tivoli</h3>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Cra. 65 #94-57, Riomar
+                </p>
+
+                <p>✅ Niños | ✅ Mascotas</p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Cra+65+94-57+Barranquilla"
+                   target="_blank">
+
+                    📍 Cómo Llegar
+
+                </a>
+
+            </div>
+
+            <div class="cancha-card">
+
+                <img src="imagenes/cancha2.jpg">
+
+                <h3>La 27</h3>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Cra. 27 #84-131
+                </p>
+
+                <p>✅ Niños | ❌ Mascotas</p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Cra+27+84-131+Barranquilla"
+                   target="_blank">
+
+                    📍 Cómo Llegar
+
+                </a>
+
+            </div>
+
+            <div class="cancha-card">
+
+                <img src="imagenes/cancha3.jpg">
+
+                <h3>La 8 FC</h3>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Cra. 8 #38b-51
+                </p>
+
+                <p>✅ Niños | ✅ Mascotas</p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Cra+8+38b-51+Barranquilla"
+                   target="_blank">
+
+                    📍 Cómo Llegar
+
+                </a>
+
+            </div>
+
+            <div class="cancha-card">
+
+                <img src="imagenes/cancha4.jpg">
+
+                <h3>La Brasileirao</h3>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Cra. 46 #76-109
+                </p>
+
+                <p>❌ Mascotas</p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Cra+46+76-109+Barranquilla"
+                   target="_blank">
+
+                    📍 Cómo Llegar
+
+                </a>
+
+            </div>
+
+            <div class="cancha-card">
+
+                <img src="imagenes/cancha5.jpg">
+
+                <h3>Complejo Pibe Valderrama</h3>
+
+                <p>
+                    <strong>Dirección:</strong>
+                    Cra 1C #45e63
+                </p>
+
+                <p>✅ Niños | ✅ Mascotas</p>
+
+                <a href="https://www.google.com/maps/search/?api=1&query=Cra+1C+45e63+Barranquilla"
+                   target="_blank">
+
+                    📍 Cómo Llegar
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+
+            Proyecto Final - Teoría de Sistemas ⚽
+
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
